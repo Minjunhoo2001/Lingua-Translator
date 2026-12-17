@@ -2,7 +2,7 @@
 
 ## 1. Prepare source only
 
-Use the **full RC2 source package** in a separate directory, not your installed browser extension or Chrome profile. This package includes the OCR placeholder, not a functioning downloaded runtime. Do not copy credentials or downloaded PDFs into the repository. Keep the repository private until you decide on a project license and verify notices.
+Use the **full RC2 source package** in a separate directory, not your installed browser extension or Chrome profile. This package includes the OCR placeholder, not a functioning downloaded runtime. Do not copy credentials or downloaded PDFs into the repository. Keep the repository private until ownership, third-party notices, and release readiness are verified. The current main branch uses PolyForm Noncommercial 1.0.0.
 
 ## 2. Create an empty repository
 
@@ -31,4 +31,4 @@ The included GitHub Actions workflow runs syntax, unit and source checks on push
 
 ## 5. Before public release
 
-Choose a project license only after reviewing ownership and third-party notices. Test real OCR/PDF, provider APIs and the Windows setup on your own device. Fix or investigate the offscreen integration timeout. See `RELEASE_CHECKLIST.md`. For Chrome Web Store, bundle executable dependencies locally and review current store policies. RC2 is not store-ready.
+Review the chosen PolyForm Noncommercial 1.0.0 license, ownership and third-party notices before making the repository public. Test real OCR/PDF, provider APIs and the Windows setup on your own device. Fix or investigate the offscreen integration timeout. See `RELEASE_CHECKLIST.md`. For Chrome Web Store, bundle executable dependencies locally and review current store policies. RC2 is not store-ready.
