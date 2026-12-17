@@ -76,8 +76,19 @@ Chrome internal pages, its built-in PDF viewer, restricted pages and some rich-t
 
 ## Release status / 发布状态
 
-This is a **release candidate for personal unpacked use and portfolio preparation**. The full source does not bundle the downloaded OCR or PDF.js runtime packages. A store-ready package must include any executable dependencies locally, review permissions/privacy and undergo live testing. No store submission or GitHub upload has been performed.
+This is a **release candidate for personal unpacked use and portfolio preparation**. The full source does not bundle the downloaded OCR or PDF.js runtime packages. A store-ready package must include any executable dependencies locally, review permissions/privacy and undergo live testing. The source is available in this GitHub repository; no Chrome Web Store submission has been performed.
 
-See [changelog](CHANGELOG.md), [third-party dependencies](THIRD_PARTY.md) and [security notes](SECURITY.md). The project owner's source license has not yet been selected; do not represent the repository as MIT/Apache licensed until the owner explicitly chooses a license. Third-party components retain their own licenses.
+See [changelog](CHANGELOG.md), [third-party dependencies](THIRD_PARTY.md) and [security notes](SECURITY.md). Third-party components retain their own licenses.
 
 Current build results: [TEST_RESULTS.md](docs/TEST_RESULTS.md). See [GitHub publishing guide](docs/PUBLISH_GITHUB.md) for repository setup and prerelease steps.
+
+
+## License / 许可证
+
+Copyright © 2026 Minjunhoo.
+
+Lingua's original project code is licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE) (SPDX: `PolyForm-Noncommercial-1.0.0`). See [NOTICE](NOTICE) for the required copyright notice.
+
+Noncommercial use, modification and distribution are permitted within the license terms, including its provisions for personal uses and specified organizations. Commercial uses outside those terms require separate written permission from the copyright holder. For commercial licensing inquiries, contact [Minjunhoo](https://github.com/Minjunhoo2001). This is a source-available project, not an MIT-licensed or OSI-approved open-source project.
+
+项目原创代码采用 PolyForm Noncommercial 1.0.0 非商业许可证。允许符合许可证条款的个人学习、研究及非商业使用、修改和分发；许可证也对特定组织的使用作出了明确规定。超出授权范围的商业使用须另行获得版权所有者书面许可。第三方组件仍适用各自原有许可证，详见 [THIRD_PARTY.md](THIRD_PARTY.md)。本说明仅为概述，以 LICENSE 正文为准。
