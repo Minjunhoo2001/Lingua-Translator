@@ -1,0 +1,14 @@
+// No provider calls: only extension-local files, interface availability and configuration flags.
+(() => {
+const $=id=>document.getElementById(id);let report='';
+const manifest=chrome.runtime.getManifest();const version=manifest.version_name||manifest.version;$('version').textContent=version;
+async function exists(path,min=1){try{const r=await fetch(chrome.runtime.getURL(path));if(!r.ok)return false;const size=Number(r.headers.get('content-length'));if(size>0){await r.body?.cancel();return size>=min;}return (await r.blob()).size>=min;}catch{return false;}}
+async function check(){ $('check').disabled=true;$('copy').disabled=true;$('note').textContent='正在检查…';$('results').replaceChildren();report='';
+try{const {settings={}}=await chrome.storage.local.get(['settings']);const engines={fast:'Chrome 本地',google:'Google Cloud',baidu:'百度',microsoft:'Microsoft',precise:'Ollama'};
+const ocrFiles=['ocr/vendor/tesseract.min.js','ocr/vendor/worker.min.js','ocr/vendor/tesseract-core-lstm.wasm.js','ocr/vendor/tesseract-core-lstm.wasm','ocr/lang/eng.traineddata'];const pdfFiles=['pdfjs/build/pdf.mjs','pdfjs/build/pdf.worker.mjs'];
+const [ocr,pdf]=await Promise.all([Promise.all(ocrFiles.map(x=>exists(x,1000))),Promise.all(pdfFiles.map(x=>exists(x,1000)))]);
+const local=typeof globalThis.Translator?.create==='function';const rows=[['当前翻译引擎','已选择',engines[settings.quality]||'Chrome 本地',true],['Chrome 翻译接口',local?'已检测到':'不可用',local?'仍需实际下载语言包并翻译验证。':'检查 Chrome 版本、浏览器策略及设备支持。',local],['OCR 英文组件',ocr.every(Boolean)?'文件齐全':'缺少组件',ocr.every(Boolean)?'建议进行一次截图识别实测。':'运行 setup-ocr.cmd 后重新加载插件。',ocr.every(Boolean)],['PDF.js 阅读组件',pdf.every(Boolean)?'文件齐全':'缺少组件',pdf.every(Boolean)?'建议打开一份本地 PDF 实测。':'运行 setup-pdf.cmd 后重新加载插件。',pdf.every(Boolean)],['悬停查词',settings.wordHover===true?'已开启':'已关闭','可在插件设置中调整；云端模式可能发送悬停单词。',true]];
+for(const [name,state,detail,ok] of rows){const el=document.createElement('div');el.className='diagnostic';const a=document.createElement('strong');a.textContent=name;const b=document.createElement('span');b.className=ok?'ok':'warn';b.textContent=state;const c=document.createElement('small');c.textContent=detail;el.append(a,b,c);$('results').append(el);}
+report=['Lingua '+version,...rows.map(([n,s,d])=>`${n}: ${s} — ${d}`),'仅组件检查，未调用翻译 API。'].join('\n');$('note').textContent='检查完成。';$('copy').disabled=false;}catch{$('note').textContent='诊断失败，请重新加载扩展再试。';}finally{$('check').disabled=false;}}
+$('check').onclick=check;$('copy').onclick=async()=>{if(!report)return;try{await navigator.clipboard.writeText(report);$('note').textContent='已复制诊断报告。';}catch{$('note').textContent='无法访问剪贴板，请手动复制诊断结果。';}};check();
+})();

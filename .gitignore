@@ -1,0 +1,25 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+!.env.example
+*.zip
+*.log
+*.pem
+*.key
+*.traineddata
+*.csv
+pdfjs/
+ocr/vendor/*
+!ocr/vendor/tesseract.min.js
+ocr/lang/*
+.DS_Store
+
+# Browser profiles, credentials and exports
+node_modules/
+.playwright/
+chrome-profile/
+user-data-dir/
+*.har
+credentials.json
+secrets.json

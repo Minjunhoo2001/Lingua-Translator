@@ -1,0 +1,78 @@
+{
+  "manifest_version": 3,
+  "name": "Lingua — Bilingual Translator",
+  "version": "4.0.0.2",
+  "description": "Bilingual web and PDF reading, Ctrl translation, multilingual engines, vocabulary, subtitles and screenshot OCR.",
+  "minimum_chrome_version": "138",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "offscreen"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Lingua 翻译"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "engine.js",
+        "input.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true,
+      "match_about_blank": true
+    },
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js",
+        "page.js",
+        "word-hover.js",
+        "ocr-select.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://www.youtube.com/*",
+        "https://youtube.com/*"
+      ],
+      "js": [
+        "youtube.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "optional_host_permissions": [
+    "http://127.0.0.1/*",
+    "https://api.dictionaryapi.dev/*",
+    "https://translation.googleapis.com/*",
+    "https://fanyi-api.baidu.com/*",
+    "https://api.cognitive.microsofttranslator.com/*",
+    "https://*/*",
+    "http://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "version_name": "4.0.0-rc2"
+}
