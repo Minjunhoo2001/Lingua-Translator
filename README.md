@@ -1,87 +1,149 @@
-<p align="center"><img src="icons/128.png" alt="Lingua logo" width="88"></p>
+<p align="center">
+  <img src="icons/128.png" alt="Lingua logo" width="88">
+</p>
 
-# Lingua — Bilingual Translator
+<h1 align="center">Lingua — Bilingual Translator</h1>
 
-**Read beyond languages.** A lightweight Chrome extension for multilingual reading and writing, developed by Minjunhoo.
+<p align="center"><strong>Read beyond languages. · 让语言不再成为阅读的障碍。</strong></p>
+<p align="center">A Chrome extension for multilingual reading, writing and learning.<br>面向多语言阅读、写作与学习的 Chrome 浏览器扩展。</p>
+<p align="center">
+  <code>4.0.0-rc2</code> · <code>Manifest V3</code> · <code>Chrome 138+</code> · <code>JavaScript</code>
+</p>
+<p align="center">Developed by <a href="https://github.com/Minjunhoo2001">Minjunhoo</a>.</p>
 
-**Version: 4.0.0-rc2 · Manifest V3 · Chrome 138+ (desktop)**
+---
 
-Lingua is a personal software project and a release candidate, not a published Chrome Web Store product. It supports local translation and user-configured cloud translation services without requiring a dedicated server.
+## Product overview / 产品简介
 
-## Preview / 界面预览
+Lingua embeds translation into everyday browsing: read an article in two languages, translate video captions, read PDFs with inline translations, or translate text from a screenshot without switching tabs. It combines local browser translation with user-configured cloud providers and optional local models, without a dedicated backend server.
 
-<img src="docs/screenshots/popup-demo.png" alt="Lingua popup with demo translation" width="340">
+Lingua 将翻译融入日常浏览场景：网页双语阅读、视频双语字幕、PDF 原位翻译和截图识别翻译，尽量减少页面切换。支持浏览器本地翻译、用户配置的云端翻译服务与可选本地模型，无需自建后端服务器。
 
-Actual popup UI rendered in Chromium with a mocked translation result. Not a benchmark or live provider result. / 真实界面，模拟译文。
+## Product showcase / 功能展示
 
-## Features / 功能
+### Immersive Web Translation / 沉浸式网页翻译
 
-| Feature | How to use |
+Read original text and translation together. Point at a paragraph and tap **Ctrl** to insert a translation directly below it; tap again to hide it. Whole-page bilingual mode preserves the original page and supports progressive paragraph translation.
+
+原文与译文同屏展示。鼠标指向段落，轻按 **Ctrl** 即可在段落下方插入译文，再按一次即可收起。整页双语模式保留原始网页内容，并支持逐段翻译。
+
+### Real-time Video Subtitles / 视频双语字幕
+
+Enable the Lingua control on a YouTube video with closed captions (CC). Translated captions appear alongside the original caption experience. Supports existing captions, not independent speech recognition; timing can vary.
+
+在具有 CC 字幕的 YouTube 视频中开启 Lingua 控件，在保留原字幕的同时显示译文。基于已有字幕进行翻译，不是独立语音识别；字幕可能有延迟。
+
+### In-place PDF Translation / PDF 原位翻译
+
+Open a local PDF or switch an online PDF into the same-tab Lingua reader. Translate extracted text in place with Ctrl or page-level translation, while retaining the document’s visual context.
+
+打开本地 PDF，或将在线 PDF 切换至当前标签页的 Lingua 阅读器。支持 Ctrl 段落翻译与逐页翻译，尽量保留文档原有视觉上下文。
+
+### Visual Translation / 截图与图片翻译
+
+Select a region of the current webpage for OCR and automatic translation. The result appears on the same page, with editable recognized text and copy controls. Image upload is also supported.
+
+在当前网页框选区域，自动识别并翻译文字；译文在网页内显示，支持修改识别原文及复制译文，也支持上传图片翻译。
+
+### Vocabulary & Writing / 生词本与写作辅助
+
+Save words, review definitions, pronounce vocabulary and export CSV. Translate drafts in supported text fields without automatically submitting them.
+
+支持单词收藏、复习释义、发音及 CSV 导出；可在支持的输入框内翻译草稿，不会自动发送。
+
+### Extension interface / 扩展界面
+
+The updated RC2 popup organizes six quick actions, language selection, translation, history, vocabulary and settings.
+
+新版 RC2 弹窗集中展示六项快捷操作、语言选择、翻译、历史记录、生词本及设置。
+
+[Earlier Chromium UI preview / 旧版 Chromium 界面预览](docs/screenshots/popup-demo.png) (simulated translation result / 模拟译文). This image predates the current popup design; it is not a live provider result. Updated live screenshots are pending.
+
+该图为旧版真实界面渲染，并非当前新版界面或实时引擎结果；新版实机截图待补充。
+
+## Quick start / 快速上手
+
+1. Download and unzip the source to a permanent folder, such as `D:\LLM\Lingua`. / 下载源码并解压到固定目录。
+2. Open `chrome://extensions/`, enable **Developer mode**, select **Load unpacked**, and choose the folder containing `manifest.json`. / 打开扩展管理页面，启用开发者模式并加载已解压的扩展。
+3. Pin Lingua and reload existing webpages. Test a short sentence using the default Chrome engine. The first language-pack download may require internet access. / 固定扩展并刷新网页，使用默认本地引擎测试短句；首次下载语言包可能需要联网。
+4. For optional OCR and PDF functionality, review and run `setup-ocr.cmd` and `setup-pdf.cmd` on Windows, then reload the extension. These scripts download pinned third-party packages. Python and Node.js are not required for normal unpacked usage. / 如需 OCR 和 PDF 功能，检查并运行相应安装脚本，随后重新加载扩展。日常使用无需 Python 或 Node.js。
+5. Open **Guide / Diagnostics** from the popup footer to check installed components. This is not a live network or provider test. / 点击弹窗底部指南与诊断，检查组件安装状态；诊断不是在线引擎测试。
+
+**Upgrade / 更新：** Back up the existing folder, copy update files into that same folder, reload the extension, and refresh webpages. Preserve downloaded OCR/PDF packages; do not uninstall or replace the folder. RC2 update packages assume RC1. / 备份后原目录覆盖更新，重新加载扩展并刷新网页；不要覆盖已安装的 OCR/PDF 资源或卸载扩展。RC2 更新包以 RC1 为基础。
+
+## Feature reference / 功能速查
+
+| Feature / 功能 | Interaction / 操作 |
 |---|---|
-| Inline paragraph translation / 段落翻译 | Hover over a paragraph and tap Ctrl; tap again to hide the translation. |
-| Bilingual webpages / 网页双语 | Open the popup → 网页双语翻译 → 翻译 / 继续. |
-| Selection and manual translation / 划词与手动翻译 | Select text or enter it in the popup. |
-| Input translation / 输入框翻译 | Use the floating 译 button or Alt+T / Ctrl+Shift+Y. No automatic submission. |
-| Vocabulary / 生词本 | Save, review, pronounce and export words to CSV. Hover lookup is opt-in. |
-| YouTube subtitles / 双语字幕 | Use the Lingua toggle at the top-left of a video with captions. |
-| Screenshot OCR / 截图翻译 | Select an area and release to recognize and translate in place. |
-| PDF / PDF 双语阅读 | Open a local PDF or switch an online PDF to the same-tab Lingua reader. |
-| Guide and diagnostics / 指南与诊断 | Popup footer → 指南 / 诊断. Check local components without making translation requests. |
-
-## Install / 安装
-
-1. Unzip to a permanent folder, e.g. `D:\\LLM\\Lingua`.
-2. Open `chrome://extensions/`, enable Developer mode and choose **Load unpacked** (加载已解压的扩展程序). Select the folder containing `manifest.json`.
-3. Pin Lingua, refresh any previously opened webpage, and test a short English sentence with the default Chrome engine. The initial language pack download may require a network connection.
-4. Optional screenshot OCR: run `setup-ocr.cmd` in the extension folder. Optional PDF support: run `setup-pdf.cmd`. Reload the extension after installation. These Windows scripts download pinned third-party components; review them before running. No installation of Python or Node.js is needed to use the unpacked extension.
-5. Open the guide in the popup footer to check component availability. The diagnostic is not a live engine or network test.
-
-**Upgrade:** back up the existing directory; copy the update files into that same directory, reload the extension and refresh webpages. Do not uninstall, change its folder, or replace downloaded OCR/PDF assets with placeholders. The RC2 update package assumes 4.0.0-rc1. If upgrading from an earlier version, use the full source but preserve installed components.
+| Inline translation / 段落翻译 | Hover + Ctrl / 鼠标指向段落并轻按 Ctrl |
+| Whole-page translation / 网页双语 | Popup → Bilingual webpage → Translate / 弹窗 → 网页双语 → 翻译 |
+| Selection and manual translation / 划词与手动翻译 | Select text or type in popup / 划词或在弹窗输入 |
+| Input translation / 输入框翻译 | Translate button or Alt+T / Ctrl+Shift+Y / 输入框旁「译」或快捷键 |
+| Vocabulary / 生词本 | Save, review, pronounce, CSV / 收藏、复习、发音、导出 |
+| Video subtitles / 视频字幕 | YouTube CC + Lingua toggle / 开启 CC 与 Lingua 开关 |
+| Screenshot OCR / 截图翻译 | Select region on current webpage / 当前网页框选区域 |
+| PDF reading / PDF 阅读 | Local PDF or same-tab reader / 本地 PDF 或当前标签页阅读器 |
+| Guide and diagnostics / 指南与诊断 | Popup footer / 弹窗底部入口 |
 
 ## Translation engines / 翻译引擎
 
-- Chrome Translator API (default, local, language-pair availability varies).
-- Google Cloud Translation Basic v2, Baidu General Translation API, Microsoft Azure Translator v3 (bring your own credentials; configure under Settings).
-- Optional Ollama on loopback `127.0.0.1:11434` (local model only). Webpage batch translation uses Chrome when Ollama is selected.
+| Engine / 引擎 | Deployment / 部署方式 |
+|---|---|
+| Chrome Translator API | Default local browser engine; language availability varies / 默认浏览器本地引擎，视语言包可用性而定 |
+| Google Cloud Translation Basic v2 | User-configured cloud credentials / 自行配置云服务密钥 |
+| Baidu General Translation API | User-configured cloud credentials / 自行配置云服务密钥 |
+| Microsoft Azure Translator v3 | User-configured cloud credentials / 自行配置云服务密钥 |
+| Ollama | Optional local model at 127.0.0.1:11434; whole-page mode falls back to Chrome / 可选本地模型，整页翻译仍使用 Chrome |
 
-Cloud services may require billing enrollment and incur fees; configure provider-side limits. Never share your credentials or publish them in a repository. See [privacy](PRIVACY.md) and [development history](docs/DEVELOPMENT_HISTORY.md) for earlier setup details.
+Cloud providers may require billing and incur fees. Never publish credentials. / 云端服务可能产生费用，请勿公开密钥。See [Privacy / 隐私](PRIVACY.md).
 
-## Architecture / 工程架构
+## Engineering architecture / 工程架构
 
-```text
-Popup / settings / guide
-        │
-        ├── engine.js ── Chrome Translator API
-        │       └── background.js ── cloud.js / Ollama
-        ├── content.js / page.js / input.js / word-hover.js
-        ├── youtube.js (visible caption sampling)
-        ├── ocr-select.js ── background / offscreen OCR
-        └── pdf-reader.mjs ── pdf-layout.js / pdf-online.mjs
-
-chrome.storage.local: settings, credentials, history, vocabulary
+```mermaid
+flowchart TD
+    P["Popup / Settings / Guide"]
+    P --> E["Translation engine · engine.js"]
+    W["Web · content.js / page.js / input.js / word-hover.js"] --> E
+    Y["Video · youtube.js"] --> E
+    O["OCR · selector / background / offscreen"] --> E
+    D["PDF · reader / layout / online"] --> E
+    E --> C["Chrome Translator API"]
+    E --> B["Background service worker"]
+    B --> A["Google / Baidu / Microsoft"]
+    B --> L["Optional local Ollama"]
+    P --> S["chrome.storage.local"]
 ```
 
-No build step for local development. Core code is vanilla JavaScript, HTML and CSS. OCR and PDF rendering use optional local third-party packages.
+Built with vanilla JavaScript, HTML and CSS, Chrome Manifest V3, a service worker and content scripts. The extension requires no build step for local development. PDF rendering and OCR use optional local third-party packages.
+
+使用原生 JavaScript、HTML、CSS 和 Chrome Manifest V3，通过 Service Worker 与网页内容脚本实现功能。本地开发无需构建流程，PDF 与 OCR 使用可选的本地第三方组件。设置、密钥、历史与生词存储在本地扩展存储中。
 
 ## Testing / 测试
 
-- Syntax: `node --check` for JavaScript and ES modules.
-- Unit tests: `node --test tests/*.test.cjs`.
-- Browser tests: `python tests/guide_browser_test.py` and the other `*_browser_test.py` files. Requires Python Playwright and Chromium; scripts currently use `/usr/bin/chromium` and are intended for Linux. Tests mock translation/PDF/OCR interfaces and provider responses, not real translation quality or live services.
-- See [manual release checklist](docs/RELEASE_CHECKLIST.md).
+- Syntax checks / 语法检查: `node --check` for JS and ES modules.
+- Unit tests / 单元测试: `node --test tests/*.test.cjs`.
+- Browser integration tests / 浏览器集成测试: `python tests/guide_browser_test.py` and other `*_browser_test.py` scripts require Python Playwright and Chromium. Current scripts target Linux and mock translation, OCR, PDF and provider responses; they do not measure live translation quality. / 当前脚本面向 Linux，并模拟翻译、OCR、PDF 和服务商响应，不代表真实引擎效果。
+- [Test results / 测试结果](docs/TEST_RESULTS.md) · [Release checklist / 发布检查清单](docs/RELEASE_CHECKLIST.md).
 
-## Known limitations / 已知限制
+## Compatibility & release status / 兼容性与发布状态
 
-Chrome internal pages, its built-in PDF viewer, restricted pages and some rich-text editors cannot be modified directly. Online PDF reading uses a same-tab replacement viewer and may fail with login, verification or access controls. PMC archive fallback only covers eligible open-access files. Scanned PDFs do not have automatic full-page OCR. Complex multi-column layouts may be imperfect. Subtitle sampling may lag or miss text on fast speech; videos without CC are unsupported. OCR accuracy varies. Real cloud services and all site layouts are not covered by mock tests.
+RC2 is a personal unpacked extension and portfolio release candidate, not yet published on the Chrome Web Store. The full source does not bundle optional downloaded PDF.js/OCR runtimes. Store publication requires local executable dependencies, permissions/privacy review and live testing.
 
-## Release status / 发布状态
+RC2 为个人使用及作品集准备的候选版本，尚未在 Chrome 网上应用店发布。完整源码不包含需额外下载的 PDF.js/OCR 运行组件；正式上架仍需完善本地依赖、权限与隐私审核及实机测试。
 
-This is a **release candidate for personal unpacked use and portfolio preparation**. The full source does not bundle the downloaded OCR or PDF.js runtime packages. A store-ready package must include any executable dependencies locally, review permissions/privacy and undergo live testing. The source is available in this GitHub repository; no Chrome Web Store submission has been performed.
+Chrome internal pages, built-in PDF viewers, restricted pages and some rich-text editors cannot be modified directly. Online PDF access can fail due to authentication or verification. PMC fallback applies only to eligible open-access files. Scanned PDFs do not support automatic full-page OCR. Complex layouts may be imperfect; subtitle sampling and OCR accuracy vary, and videos without CC are unsupported.
 
-See [changelog](CHANGELOG.md), [third-party dependencies](THIRD_PARTY.md) and [security notes](SECURITY.md). Third-party components retain their own licenses.
+Chrome 内部页面、内置 PDF 阅读器、受限网页及部分富文本编辑器无法直接修改。在线 PDF 可能受登录或验证限制；PMC 回退仅适用于符合条件的开放获取文件。扫描版 PDF 暂不支持整页自动 OCR，复杂排版、字幕延迟与 OCR 精度可能受实际场景影响，无 CC 字幕的视频不受支持。
 
-Current build results: [TEST_RESULTS.md](docs/TEST_RESULTS.md). See [GitHub publishing guide](docs/PUBLISH_GITHUB.md) for repository setup and prerelease steps.
+## Project documentation / 项目文档
 
+- [Development history / 开发历程](docs/DEVELOPMENT_HISTORY.md)
+- [Changelog / 版本日志](CHANGELOG.md)
+- [Release notes / 发布说明](docs/RELEASE_NOTES.md)
+- [Privacy / 隐私政策](PRIVACY.md)
+- [Security / 安全说明](SECURITY.md)
+- [Third-party dependencies / 第三方依赖](THIRD_PARTY.md)
+- [GitHub publishing guide / 仓库发布指南](docs/PUBLISH_GITHUB.md)
 
 ## License / 许可证
 
