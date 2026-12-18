@@ -21,45 +21,92 @@ Lingua 将翻译融入日常浏览场景：网页双语阅读、视频双语字�
 
 ## Product showcase / 功能展示
 
+<p>Actual screenshots from Lingua running in Chrome · 以下为新版 Lingua 的实际运行截图。</p>
+
 ### Immersive Web Translation / 沉浸式网页翻译
 
-Read original text and translation together. Point at a paragraph and tap **Ctrl** to insert a translation directly below it; tap again to hide it. Whole-page bilingual mode preserves the original page and supports progressive paragraph translation.
+Read original text and translation together. Point at a paragraph and tap <kbd>Ctrl</kbd> to insert a translation below it; tap again to hide it. Whole-page bilingual mode retains the original content.
 
-原文与译文同屏展示。鼠标指向段落，轻按 **Ctrl** 即可在段落下方插入译文，再按一次即可收起。整页双语模式保留原始网页内容，并支持逐段翻译。
+原文与译文同屏展示。鼠标指向段落，轻按 Ctrl 即可在原文下方插入译文，再按一次即可收起；整页双语模式保留原始网页内容。
+
+<p align="center">
+  <a href="docs/screenshots/web-translation.webp"><img src="docs/screenshots/web-translation.webp" alt="English research article with Chinese translation inserted below each paragraph" width="880"></a>
+</p>
+
+<p align="center"><em>English research article · Chinese translation beneath the original paragraphs / 英文论文 · 段落双语对照</em></p>
 
 ### Real-time Video Subtitles / 视频双语字幕
 
-Enable the Lingua control on a YouTube video with closed captions (CC). Translated captions appear alongside the original caption experience. Supports existing captions, not independent speech recognition; timing can vary.
+Enable Lingua on a YouTube video with closed captions (CC). Translated subtitles appear with the original captions; no independent speech recognition is required.
 
-在具有 CC 字幕的 YouTube 视频中开启 Lingua 控件，在保留原字幕的同时显示译文。基于已有字幕进行翻译，不是独立语音识别；字幕可能有延迟。
+在具有 CC 字幕的 YouTube 视频中开启 Lingua，保留原字幕并展示中文译文。基于已有字幕翻译，字幕延迟视场景而定。
+
+<p align="center">
+  <a href="docs/screenshots/video-subtitles.webp"><img src="docs/screenshots/video-subtitles.webp" alt="YouTube video with Lingua language controls and English and Chinese captions" width="880"></a>
+</p>
+
+<p align="center"><em>Original English captions + translated Chinese captions / 英文原字幕与中文字幕同屏</em></p>
 
 ### In-place PDF Translation / PDF 原位翻译
 
-Open a local PDF or switch an online PDF into the same-tab Lingua reader. Translate extracted text in place with Ctrl or page-level translation, while retaining the document’s visual context.
+Open a local PDF or switch an online PDF into the same-tab Lingua reader. Translate extracted paragraphs in place with Ctrl or page-level translation, while retaining the document’s visual context.
 
 打开本地 PDF，或将在线 PDF 切换至当前标签页的 Lingua 阅读器。支持 Ctrl 段落翻译与逐页翻译，尽量保留文档原有视觉上下文。
 
+<p align="center">
+  <a href="docs/screenshots/pdf-translation.webp"><img src="docs/screenshots/pdf-translation.webp" alt="Lingua PDF reader with original two-column academic PDF and inline Chinese translation" width="880"></a>
+</p>
+
+<p align="center"><em>Inline translation inside the PDF reader / PDF 阅读器内原位翻译</em></p>
+
 ### Visual Translation / 截图与图片翻译
 
-Select a region of the current webpage for OCR and automatic translation. The result appears on the same page, with editable recognized text and copy controls. Image upload is also supported.
+Select a region of the current webpage for OCR and automatic translation. Results appear on the same page, with editable recognized text and copy controls.
 
-在当前网页框选区域，自动识别并翻译文字；译文在网页内显示，支持修改识别原文及复制译文，也支持上传图片翻译。
+在当前网页框选区域，自动识别并翻译文字；译文在网页内显示，支持修改识别原文及复制译文。
 
-### Vocabulary & Writing / 生词本与写作辅助
+<p align="center">
+  <a href="docs/screenshots/screenshot-ocr.webp"><img src="docs/screenshots/screenshot-ocr.webp" alt="Screenshot OCR translation result over an English article" width="820"></a>
+</p>
 
-Save words, review definitions, pronounce vocabulary and export CSV. Translate drafts in supported text fields without automatically submitting them.
+<p align="center"><em>In-page OCR translation result / 网页内截图识别与翻译结果</em></p>
 
-支持单词收藏、复习释义、发音及 CSV 导出；可在支持的输入框内翻译草稿，不会自动发送。
+### Word Lookup & Selection / 悬停查词与划词翻译
 
-### Extension interface / 扩展界面
+Look up individual words or select a term to translate, pronounce and save it to the vocabulary list.
 
-The updated RC2 popup organizes six quick actions, language selection, translation, history, vocabulary and settings.
+支持悬停查词、划词翻译、单词发音及收藏至生词本。
 
-新版 RC2 弹窗集中展示六项快捷操作、语言选择、翻译、历史记录、生词本及设置。
+<p align="center">
+  <a href="docs/screenshots/word-hover.webp"><img src="docs/screenshots/word-hover.webp" alt="Hover lookup of the English word superior with Chinese meaning" width="880"></a>
+</p>
 
-[Earlier Chromium UI preview / 旧版 Chromium 界面预览](docs/screenshots/popup-demo.png) (simulated translation result / 模拟译文). This image predates the current popup design; it is not a live provider result. Updated live screenshots are pending.
+<p align="center"><em>Hover lookup / 鼠标悬停查词</em></p>
 
-该图为旧版真实界面渲染，并非当前新版界面或实时引擎结果；新版实机截图待补充。
+<p align="center">
+  <a href="docs/screenshots/selection-translation.webp"><img src="docs/screenshots/selection-translation.webp" alt="Selected English word involves translated into Chinese and saved to vocabulary" width="540"></a>
+</p>
+
+<p align="center"><em>Translate, pronounce and save a selected word / 划词翻译、发音与收藏</em></p>
+
+### Extension Interface & Vocabulary / 插件界面与生词本
+
+The updated RC2 popup groups six quick actions alongside translation, history, vocabulary and settings. Saved words retain context and can be reviewed, pronounced and exported to CSV.
+
+新版 RC2 弹窗集中展示六项快捷操作、翻译、历史、生词本及设置。收藏单词保留上下文，支持复习、发音和 CSV 导出。
+
+<table>
+  <tr>
+    <th width="50%">Quick actions / 快捷操作</th>
+    <th width="50%">Vocabulary / 生词本</th>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/screenshots/popup-interface.webp"><img src="docs/screenshots/popup-interface.webp" alt="Updated Lingua popup with six quick tools" width="320"></a></td>
+    <td align="center"><a href="docs/screenshots/vocabulary.webp"><img src="docs/screenshots/vocabulary.webp" alt="Vocabulary interface with word, meaning, original context and review controls" width="320"></a></td>
+  </tr>
+</table>
+
+<sub>Screen captures demonstrate the extension in use; underlying article and video content belong to their respective owners. Screenshots are examples, not translation accuracy or latency benchmarks. / 截图仅用于展示扩展功能，网页与视频内容归原权利人所有，不代表翻译准确率或延迟评测。</sub>
 
 ## Quick start / 快速上手
 
